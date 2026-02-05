@@ -1,0 +1,62 @@
+<h2 *ngIf="modo === 'nuevo'">Nuevo contacto</h2>
+<h2 *ngIf="modo === 'editar'">Editar contacto</h2>
+
+<form [formGroup]="form" (ngSubmit)="guardar()">
+
+  <!-- RUT -->
+  <label for="rut">RUT</label>
+  <input
+    id="rut"
+    type="text"
+    formControlName="rutContacto"
+    placeholder="Ej: 12345678-9"
+  />
+
+  <!-- Nombre -->
+  <label for="nombre">Nombre</label>
+  <input
+    id="nombre"
+    type="text"
+    formControlName="nombreContacto"
+    placeholder="Ingrese nombre"
+  />
+
+  <!-- Abreviación -->
+  <label for="abrev">Abreviación</label>
+  <input
+    id="abrev"
+    type="text"
+    formControlName="abreviacion"
+    placeholder="Opcional"
+  />
+
+  <!-- Teléfono -->
+  <label for="tel">Teléfono</label>
+  <input
+    id="tel"
+    type="text"
+    formControlName="telefono"
+    placeholder="Opcional"
+  />
+
+  <!-- Email -->
+  <label for="email">Correo electrónico</label>
+  <input
+    id="email"
+    type="email"
+    formControlName="email"
+    placeholder="ejemplo@email.com"
+  />
+
+  <!-- Botones -->
+  <div class="buttons">
+    <button type="submit" [disabled]="form.invalid">
+      Guardar
+    </button>
+
+    <button type="button" class="secondary" (click)="volver()">
+      Volver
+    </button>
+  </div>
+
+</form>

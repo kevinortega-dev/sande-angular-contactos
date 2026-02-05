@@ -1,0 +1,35 @@
+<div class="topbar">
+  <h2>Contactos</h2>
+
+  <div class="actions">
+    <button *ngIf="puedeCrear()" (click)="nuevo()">Nuevo</button>
+    <button class="secondary" (click)="salir()">Cerrar sesión</button>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>RUT</th>
+      <th>Nombre</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let c of contactos">
+      <td>{{ c.idContacto }}</td>
+      <td>{{ c.rutContacto }}</td>
+      <td>{{ c.nombreContacto }}</td>
+      <td>
+        <button *ngIf="puedeEditar()" (click)="editar(c.idContacto)">Editar</button>
+        <button *ngIf="puedeEliminar()" (click)="eliminar(c.idContacto)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="contactos.length === 0" class="empty">
+  No hay contactos para mostrar.
+</p>

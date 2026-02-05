@@ -1,0 +1,25 @@
+<div class="login-container">
+  <h2>Ingreso Sistema</h2>
+
+  <form [formGroup]="form" (ngSubmit)="login()">
+    <label for="usuario">Usuario</label>
+    <input
+      id="usuario"
+      type="text"
+      formControlName="usuario"
+      placeholder="Ingrese usuario"
+      autocomplete="username"
+    />
+
+    <label for="clave">Clave</label>
+    <input
+      id="clave"
+      type="password"
+      formControlName="clave"
+      placeholder="Ingrese clave"
+      autocomplete="current-password"
+    />
+
+    <button type="submit" [disabled]="form.invalid">Ingresar</button>
+  </form>
+</div>
