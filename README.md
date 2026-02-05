@@ -1,27 +1,117 @@
-# SandeContactos
+# Prueba Técnica SANDE – Angular 18
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+Aplicación desarrollada en Angular 18 que implementa autenticación, gestión de contactos, manejo de token local y control de permisos por perfil.
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## 🚀 Instalación
 
-## Code scaffolding
+Clonar repositorio:
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+git clone https://github.com/kevinortega-dev/sande-angular-contactos
 
-## Build
+Entrar al proyecto:
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+cd sande-contactos
 
-## Running unit tests
+Instalar dependencias:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+npm install
 
-## Running end-to-end tests
+Ejecutar aplicación:
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+ng serve
 
-## Further help
+Abrir en navegador:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+http://localhost:4200
+
+---
+
+## 🔐 Credenciales de acceso
+
+Perfil 1 – Administrador  
+Usuario: admin  
+Clave: 123  
+
+Perfil 2 – Crear / Editar  
+Usuario: crea  
+Clave: 123  
+
+Perfil 3 – Solo Lectura  
+Usuario: consulta  
+Clave: 123  
+
+---
+
+## 📋 Funcionalidades Implementadas
+
+### Login
+- Reactive Forms
+- Consumo API Login
+- Generación de token local
+- Guardado de sesión en localStorage
+- Redirección automática a contactos
+
+---
+
+### Seguridad
+- AuthGuard para rutas protegidas
+- HttpInterceptor que agrega:
+
+Authorization: Bearer <token>
+
+---
+
+### Gestión de Contactos
+- Listado de contactos por usuario
+- Creación de contactos
+- Edición de contactos
+- Eliminación de contactos
+- Consumo completo de API entregada
+
+---
+
+### Control de Permisos
+Se controla acceso según perfil:
+
+Perfil 1:
+- Crear
+- Editar
+- Eliminar
+
+Perfil 2:
+- Crear
+- Editar
+
+Perfil 3:
+- Solo visualización
+
+---
+
+### Arquitectura del Proyecto
+Se utilizó estructura modular con:
+
+- Services para consumo API
+- Guards para protección de rutas
+- Interceptor para manejo de headers
+- BaseComponent reutilizable mediante herencia (extends)
+
+---
+
+## 🛠 Tecnologías Utilizadas
+
+- Angular 18
+- TypeScript
+- Reactive Forms
+- HttpClient
+- RxJS
+- CSS
+
+---
+
+## 👨‍💻 Autor
+
+Kevin Ortega  
+Ingeniero en Informática
+
